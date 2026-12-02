@@ -3,14 +3,14 @@ const grayScaleCheckbox = document.getElementById("grayscale");
 const morePhotosBtn = document.querySelector(".more-photos-btn");
 const photosGallery = document.querySelector(".gallery");
 
-const getPhotos = async () => {
+const getPhotos = async (x = 4) => {
     try {
         const randomPage = Math.floor((Math.random() * 10) + 1);
-        const res = await fetch(`https://picsum.photos/v2/list?page=${randomPage}&limit=4`);
+        const res = await fetch(`https://picsum.photos/v2/list?page=${randomPage}&limit=${x}`);
         const pictures = await res.json();
         displayPhotos(pictures);
     } catch(error) {
-        console.log("Ndodhi nje gabim", error);
+        console.log("Error happened", error);
     };
 };
 
