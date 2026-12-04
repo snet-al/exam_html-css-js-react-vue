@@ -1,6 +1,6 @@
 import React from "react";
 import "./style.css";
-import {useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import Controls from "./components/ROOT/Controls";
 import Footer from "./components/ROOT/Footer";
 import Gallery from "./components/ROOT/Gallery";
@@ -13,42 +13,37 @@ function App() {
   const getToggleGrayscale = () => {
     setIsGrayscale(!isGrayscale);
   };
-  const getNewPhotos = () => {
 
-  };
-  const getMorePhotos = () => {
+  const getNewPhotos = () => {};
 
-  };
+  const getMorePhotos = () => {};
+
   useEffect(() => {
     const getPhotos = async (n = 4) => {
       try {
         const res = await fetch(`https://picsum.photos/v2/list?page=1&limit=${n}`);
         const data = await res.json();
         setPhotos(data);
-    } catch (error) {
-      console.log("Error happened", error);
-    }
-  };
+      } catch (error) {
+        console.log("Error happened", error);
+      }
+    };
+
     getPhotos();
   }, []);
 
   return (
     <main className="container">
       <Header />
-      <Controls 
+      <Controls
         isGrayscale={isGrayscale}
         toggleGrayscale={getToggleGrayscale}
         fetchNewPhotos={getNewPhotos}
       />
-      <Gallery
-        photos={photos}
-        isGrayscale={isGrayscale}
-      />
-      <Footer 
-        fetchMorePhotos={getMorePhotos}
-      />
+      <Gallery photos={photos} isGrayscale={isGrayscale} />
+      <Footer fetchMorePhotos={getMorePhotos} />
     </main>
   );
-};
+}
 
 export default App;
