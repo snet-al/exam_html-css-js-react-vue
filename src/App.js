@@ -1,17 +1,20 @@
-import React from "react";
 import "./style.css";
 import HomePage from "./pages/HomePage";
+import {BrowserRouter, Route, Routes} from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
-import { PhotoProvider } from "./store/PhotoContext";
+import FavPage from "./pages/FavPage"; 
 
 function App() {
   return (
-    <PhotoProvider>
+    <BrowserRouter>
       <MainLayout>
-        <HomePage />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/favorites" element={<FavPage />} />
+        </Routes>
       </MainLayout>
-    </PhotoProvider>
+    </BrowserRouter>
   );
 }
 
-export default App;
+export default App;  

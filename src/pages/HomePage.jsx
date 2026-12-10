@@ -1,54 +1,68 @@
 import React, { useState } from "react";
-import Header from "../components/UI/Header";
-import PhotoCard from "../components/UI/PhotoCard";
-import SkeletonCard from "../components/UI/SkeletonCard";
-import { usePhotoContext } from "../store/PhotoContext";
+import "../style.css";
+import Controls from "../components/Controls";
+import Gallery from "../components/Gallery";
+import Footer from "../components/ui/Footer";
+import Button from "../components/ui/Button";
 
 const HomePage = () => {
-  const {
-    photos,
-    isGrayscale, 
-    setIsGrayscale, 
-    loading,
-    handleFetchNew,
-    handleLoadMore, 
-    } = usePhotoContext();
+    const [isGrayscale, setIsGrayscale] = useState(false);
 
-  return (
-    <>
-      <Header
-        isGrayscale={isGrayscale}
-        setIsGrayscale={setIsGrayscale}
-        FetchNew={handleFetchNew}
-        LoadMore={handleLoadMore}
-      />
+    const photos = [
+        {
+            id: 1,
+            download_url: "https://picsum.photos/id/12/800/600",
+            author: "Lukas Budimaier",
+            url: "https://unsplash.com/photos/pwaaqfoMibl"
+        },
+        {
+            id: 2,
+            download_url: "https://picsum.photos/id/25/800/600",
+            author: "Lukas Budimaier",
+            url: "https://unsplash.com/photos/pwaaqfoMibl"
+        },
+        {
+            id: 3,
+            download_url: "https://picsum.photos/id/28/800/600",
+            author: "Lukas Budimaier",
+            url: "https://unsplash.com/photos/pwaaqfoMibl"
+        },
+        {
+            id: 4,
+            download_url: "https://picsum.photos/id/29/800/600",
+            author: "Lukas Budimaier",
+            url: "https://unsplash.com/photos/pwaaqfoMibl"
+        }
+    ];
 
-      {loading && <SkeletonCard />}
+    const fetchNewPhotos = () => {
+        console.log("Fetch New Photos clicked");
+    };
 
-      <section className="gallery">
-        {photos.map((photo) => (
-            <PhotoCard
-                key={photo.id}
-                imgSrc={photo.download_url}
-                imgAlt={`Photo by ${photo.author}`}
-                authorName={photo.author}
-                authorLink={photo.url}
+    const fetchMorePhotos = () => {
+        console.log("More Photos clicked");
+    };
+
+    return (
+        <main className="container">
+            <Controls
+                grayscale={isGrayscale}
+                toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
+                fetchNewPhotos={fetchNewPhotos}
+            />
+            <Gallery
+                photos={photos}
+                isLoading={false}
                 isGrayscale={isGrayscale}
             />
-        ))}
-      </section>
-
-      <div className="more-photos">
-        <button 
-            className="fetch-btn"
-            onClick={handleLoadMore}
-            disabled={loading}
-        >
-            {loading ? "Loading..." : "More Photos"}
-        </button>
-      </div>
-    </>
-  );
-}
+            <Footer>
+                <Button 
+                title="More Photos"
+                onClick={fetchMorePhotos}
+                />
+            </Footer>
+        </main>
+    );
+};
 
 export default HomePage;
