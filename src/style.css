@@ -18,7 +18,20 @@ h2 {
     font-size: 30px;
     margin-bottom: 10px;
 }
-
+header {
+    max-width: 750px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h2 {
+    margin-bottom: 0;
+}
+header nav{
+    display: flex;
+    gap: 16px;
+}
 .app-header {
     display: flex;
     justify-content: space-between; 

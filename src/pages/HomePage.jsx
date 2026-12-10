@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import "../style.css";
-
-import Header from "../components/ui/Header";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
 import Footer from "../components/ui/Footer";
@@ -46,23 +44,17 @@ const HomePage = () => {
     };
 
     return (
-        <main>
-            <Header>
-                <h2>Photo Fetcher</h2>
-            </Header>
-
+        <main className="container">
             <Controls
                 grayscale={isGrayscale}
                 toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
                 fetchNewPhotos={fetchNewPhotos}
             />
-
             <Gallery
                 photos={photos}
                 isLoading={false}
                 isGrayscale={isGrayscale}
             />
-
             <Footer>
                 <Button 
                 title="More Photos"

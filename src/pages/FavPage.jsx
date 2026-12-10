@@ -1,8 +1,8 @@
 const FavPage = () => {
     return (
-        <section>
+        <main className="container">
             <h2>Your Favorite Page</h2>
-        </section>
+        </main>
     );
 };
 
