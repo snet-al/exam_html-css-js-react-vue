@@ -7,6 +7,7 @@ import FavPage from "./pages/FavPage";
 function App() {
   return (
     <BrowserRouter>
+    <Navigation />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/favorites" element={<FavPage />} />

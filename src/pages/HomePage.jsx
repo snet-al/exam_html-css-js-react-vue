@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import "../style.css";
 
-import Header from "../components/Header";
+import Header from "../components/ui/Header";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
-import Footer from "../components/Footer";
+import Footer from "../components/ui/Footer";
 import Button from "../components/ui/Button";
 
 const HomePage = () => {
