@@ -1,47 +1,44 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../style.css";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
 import Footer from "../components/ui/Footer";
 import Button from "../components/ui/Button";
+import dummyData from "../store/dummyData";
 
 const HomePage = () => {
     const [isGrayscale, setIsGrayscale] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [photos, setPhotos] = useState([]);
+    const [page, setPage] = useState(1);
 
-    const photos = [
-        {
-            id: 1,
-            download_url: "https://picsum.photos/id/12/800/600",
-            author: "Lukas Budimaier",
-            url: "https://unsplash.com/photos/pwaaqfoMibl"
-        },
-        {
-            id: 2,
-            download_url: "https://picsum.photos/id/25/800/600",
-            author: "Lukas Budimaier",
-            url: "https://unsplash.com/photos/pwaaqfoMibl"
-        },
-        {
-            id: 3,
-            download_url: "https://picsum.photos/id/28/800/600",
-            author: "Lukas Budimaier",
-            url: "https://unsplash.com/photos/pwaaqfoMibl"
-        },
-        {
-            id: 4,
-            download_url: "https://picsum.photos/id/29/800/600",
-            author: "Lukas Budimaier",
-            url: "https://unsplash.com/photos/pwaaqfoMibl"
-        }
-    ];
+    const getPhotos = (photo) => {
+        const randomPhoto = [...photo].sort(() => Math.random() - 0.5);
+        return randomPhoto.slice(0, 4);
+    };
 
     const fetchNewPhotos = () => {
-        console.log("Fetch New Photos clicked");
+        setLoading(true);
+        const randomPage = Math.floor(Math.random() * 10) + 1;
+        setPhotos(getPhotos(dummyData));
+        setPage(randomPage);
+        setLoading(false);
     };
 
     const fetchMorePhotos = () => {
-        console.log("More Photos clicked");
+        setLoading(true);
+        const nextPage = page + 1;
+        const morePhotos = getPhotos(dummyData).map((props, index) => ({
+            ...props,
+            id: `${props.id}-${photos.length + index}`,
+        }));
+        setPhotos((prevPhotos) => [...prevPhotos, ...morePhotos]);
+        setPage(nextPage);
+        setLoading(false);
     };
+    useEffect(() => {
+        fetchNewPhotos();
+    }, []);
 
     return (
         <main className="container">
@@ -52,7 +49,7 @@ const HomePage = () => {
             />
             <Gallery
                 photos={photos}
-                isLoading={false}
+                isLoading={loading}
                 isGrayscale={isGrayscale}
             />
             <Footer>
