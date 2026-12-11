@@ -1,11 +1,16 @@
 import React from "react";
+import Header from "../components/ui/Header";
+import Navigation from "../components/Navigation";
 
 const MainLayout = ({children}) =>{
     return (
-        <main className="container">
-            <h2>Photo Fetcher</h2>
-            {children}
-        </main>
+        <>
+            <Header>
+                <h2>Photo Fetcher</h2>
+                <Navigation />
+            </Header>
+            {children} 
+        </>
     );
 }
 

@@ -1,3 +1,6 @@
+* {
+    box-sizing: border-box;
+}
 body {
     background-color: white;
     font-family: Arial, Helvetica, sans-serif;
@@ -15,7 +18,20 @@ h2 {
     font-size: 30px;
     margin-bottom: 10px;
 }
-
+header {
+    max-width: 750px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h2 {
+    margin-bottom: 0;
+}
+header nav{
+    display: flex;
+    gap: 16px;
+}
 .app-header {
     display: flex;
     justify-content: space-between; 
@@ -24,6 +40,9 @@ h2 {
 }
 
 .toggle-container {
+    border: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -61,6 +80,7 @@ h2 {
 }
 
 .slider::before {
+    content: "";
     position: absolute;
     align-items: center;
     background-color: white;
@@ -99,7 +119,7 @@ h2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
-    width: 750px;
+    width: 100%;
 
 }
 
@@ -146,7 +166,8 @@ figcaption a {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
-    width: 750px;
+    width: 100%;
+    max-width: 750px;
     margin-top: 16px;
     margin-bottom: 16px;
 }
@@ -168,25 +189,16 @@ figcaption a {
   }
 }
 
-.more-photos {
+.footer {
     width: 100%;
     margin-top: 16px;
     margin-bottom: 20px;
 }
 
-.more-photos .fetch-btn {
-    background-color: #7150dc;
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 3px;
-    cursor: pointer;
-    font-size: 13px;
+.footer .fetch-btn {
     width: 100%;
-    padding: 12px;
-
 }
 
-.more-photos .fetch-btn:hover {
+.footer .fetch-btn:hover {
     background-color: #5935bd;
 }

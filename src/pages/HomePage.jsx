@@ -1,54 +1,65 @@
-import React, { useState } from "react";
-import Header from "../components/UI/Header";
-import PhotoCard from "../components/UI/PhotoCard";
-import SkeletonCard from "../components/UI/SkeletonCard";
-import { usePhotoContext } from "../store/PhotoContext";
+import React, { useEffect, useState } from "react";
+import "../style.css";
+import Controls from "../components/Controls";
+import Gallery from "../components/Gallery";
+import Footer from "../components/ui/Footer";
+import Button from "../components/ui/Button";
+import dummyData from "../store/dummyData";
 
 const HomePage = () => {
-  const {
-    photos,
-    isGrayscale, 
-    setIsGrayscale, 
-    loading,
-    handleFetchNew,
-    handleLoadMore, 
-    } = usePhotoContext();
+    const [isGrayscale, setIsGrayscale] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [photos, setPhotos] = useState([]);
+    const [page, setPage] = useState(1);
 
-  return (
-    <>
-      <Header
-        isGrayscale={isGrayscale}
-        setIsGrayscale={setIsGrayscale}
-        FetchNew={handleFetchNew}
-        LoadMore={handleLoadMore}
-      />
+    const getPhotos = (photo) => {
+        const randomPhoto = [...photo].sort(() => Math.random() - 0.5);
+        return randomPhoto.slice(0, 4);
+    };
 
-      {loading && <SkeletonCard />}
+    const fetchNewPhotos = () => {
+        setLoading(true);
+        const randomPage = Math.floor(Math.random() * 10) + 1;
+        setPhotos(getPhotos(dummyData));
+        setPage(randomPage);
+        setLoading(false);
+    };
 
-      <section className="gallery">
-        {photos.map((photo) => (
-            <PhotoCard
-                key={photo.id}
-                imgSrc={photo.download_url}
-                imgAlt={`Photo by ${photo.author}`}
-                authorName={photo.author}
-                authorLink={photo.url}
+    const fetchMorePhotos = () => {
+        setLoading(true);
+        const nextPage = page + 1;
+        const morePhotos = getPhotos(dummyData).map((props, index) => ({
+            ...props,
+            id: `${props.id}-${photos.length + index}`,
+        }));
+        setPhotos((prevPhotos) => [...prevPhotos, ...morePhotos]);
+        setPage(nextPage);
+        setLoading(false);
+    };
+    useEffect(() => {
+        fetchNewPhotos();
+    }, []);
+
+    return (
+        <main className="container">
+            <Controls
+                grayscale={isGrayscale}
+                toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
+                fetchNewPhotos={fetchNewPhotos}
+            />
+            <Gallery
+                photos={photos}
+                isLoading={loading}
                 isGrayscale={isGrayscale}
             />
-        ))}
-      </section>
-
-      <div className="more-photos">
-        <button 
-            className="fetch-btn"
-            onClick={handleLoadMore}
-            disabled={loading}
-        >
-            {loading ? "Loading..." : "More Photos"}
-        </button>
-      </div>
-    </>
-  );
-}
+            <Footer>
+                <Button 
+                title="More Photos"
+                onClick={fetchMorePhotos}
+                />
+            </Footer>
+        </main>
+    );
+};
 
 export default HomePage;
