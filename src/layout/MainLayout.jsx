@@ -1,8 +1,13 @@
+import Header from "../components/ui/Header";
+
 const MainLayout = ({children}) =>{
     return (
-        <main className="container">
+        <>
+            <Header>
+                <h2>Photo Fetcher</h2>
+            </Header>
             {children}
-        </main>
+        </>
     );
 }
 

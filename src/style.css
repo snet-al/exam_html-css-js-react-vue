@@ -9,6 +9,7 @@ body {
 }
 
 main {
+    width: 100%;
     max-width: 750px;
     gap: 16px;
     margin: auto;
@@ -21,11 +22,16 @@ h2 {
 
 .app-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between; 
     align-items: center; 
     margin-bottom: 10px;
+    row-gap: 10px;
 }
-
+.app-header h2 {
+    flex: 1 0 100%;
+    margin-bottom: 0;
+}
 .toggle-container {
     border: none;
     margin: 0;

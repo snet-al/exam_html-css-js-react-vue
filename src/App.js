@@ -1,19 +1,8 @@
 import "./style.css";
-import HomePage from "./pages/HomePage";
-import {BrowserRouter, Route, Routes} from "react-router-dom";
-import Navigation from "./components/Navigation";
-import FavPage from "./pages/FavPage"; 
+import Router from "./router";
 
 function App() {
-  return (
-    <BrowserRouter>
-    <Navigation />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/favorites" element={<FavPage />} />
-      </Routes>
-    </BrowserRouter>
-  );
+  return <Router />;
 }
 
 export default App;  
