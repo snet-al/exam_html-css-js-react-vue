@@ -2,17 +2,16 @@ import PhotoCard from "./PhotoCard";
 import Button from "./ui/Button";
 
 const Gallery = (props) => {
+    const skeletonCards = [];
+    for (let i=0; i<4; i++){
+        skeletonCards.push(
+            <figure key={i} className="skeleton-card"/>
+        );
+    }
     return (
         <>
         <section className="gallery">
-            {props.isLoading ? (
-                [1,2,3,4].map((item) => (
-                    <figure 
-                        key={item}
-                        className="skeleton-card"
-                    />
-                ))
-            ) : (
+            {props.isLoading ? (skeletonCards) : (
                 props.photos.map((photo) => (
                     <PhotoCard 
                         key={photo.id}
@@ -27,7 +26,7 @@ const Gallery = (props) => {
         </section>
         <footer className="footer">
         <Button
-            title="More Photos" onclick={props.fetchMorePhotos}/>
+            title="More Photos" onClick={props.fetchMorePhotos}/>
         </footer>
         </>
     );
