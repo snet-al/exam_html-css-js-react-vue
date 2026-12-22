@@ -3,7 +3,6 @@ import "../style.css";
 import Header from "../components/ui/Header";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
-import MainLayout from "../layout/MainLayout";
 
 const HomePage = () => {
     const [isGrayscale, setIsGrayscale] = useState(false);
@@ -45,7 +44,6 @@ const HomePage = () => {
 
     return (
         <main>
-            <MainLayout>
                 <Header>
                     <Controls
                         grayscale={isGrayscale}
@@ -59,7 +57,6 @@ const HomePage = () => {
                     isGrayscale={isGrayscale}
                     fetchMorePhotos={fetchMorePhotos}
                 />
-            </MainLayout>
         </main>
     );
 };

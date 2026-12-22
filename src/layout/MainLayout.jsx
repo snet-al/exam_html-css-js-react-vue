@@ -1,14 +1,15 @@
 import Header from "../components/ui/Header";
+import { Outlet } from "react-router-dom";
 
-const MainLayout = ({children}) =>{
+const MainLayout = () =>{
     return (
         <>
             <Header>
                 <h2>Photo Fetcher</h2>
             </Header>
-            {children}
+            <Outlet />
         </>
     );
-}
+};
 
 export default MainLayout;
