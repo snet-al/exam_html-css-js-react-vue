@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from "react";
 import "../style.css";
+import Header from "../components/ui/Header";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
-import Footer from "../components/ui/Footer";
-import Button from "../components/ui/Button";
-import dummyData from "../store/dummyData";
 
 const HomePage = () => {
     const [isGrayscale, setIsGrayscale] = useState(false);
@@ -41,23 +39,20 @@ const HomePage = () => {
     }, []);
 
     return (
-        <main className="container">
-            <Controls
-                grayscale={isGrayscale}
-                toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
-                fetchNewPhotos={fetchNewPhotos}
-            />
-            <Gallery
-                photos={photos}
-                isLoading={loading}
-                isGrayscale={isGrayscale}
-            />
-            <Footer>
-                <Button 
-                title="More Photos"
-                onClick={fetchMorePhotos}
+        <main>
+                <Header>
+                    <Controls
+                        grayscale={isGrayscale}
+                        toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
+                        fetchNewPhotos={fetchNewPhotos}
+                    />
+                </Header>
+                <Gallery
+                    photos={photos}
+                    isLoading={false}
+                    isGrayscale={isGrayscale}
+                    fetchMorePhotos={fetchMorePhotos}
                 />
-            </Footer>
         </main>
     );
 };
