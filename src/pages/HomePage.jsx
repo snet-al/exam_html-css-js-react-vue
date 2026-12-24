@@ -3,39 +3,41 @@ import "../style.css";
 import Header from "../components/ui/Header";
 import Controls from "../components/Controls";
 import Gallery from "../components/Gallery";
+import images from "../store/dummyData";
 
 const HomePage = () => {
     const [isGrayscale, setIsGrayscale] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [photos, setPhotos] = useState([]);
+    const [currentPhotos, setCurrentPhotos] = useState([]);
     const [page, setPage] = useState(1);
 
-    const getPhotos = (photo) => {
-        const randomPhoto = [...photo].sort(() => Math.random() - 0.5);
-        return randomPhoto.slice(0, 4);
+    const getPhotos = (photos) => {
+        const photosCopy = [...photos];
+        const randomPhotos = [];
+        for (let i = 0; i < 4; i++) {
+            const index = Math.floor(Math.random() * photosCopy.length);
+            randomPhotos.push(photosCopy.splice(index, 1)[0]);
+        }
+        return randomPhotos;
     };
 
-    const fetchNewPhotos = () => {
-        setLoading(true);
-        const randomPage = Math.floor(Math.random() * 10) + 1;
-        setPhotos(getPhotos(dummyData));
-        setPage(randomPage);
-        setLoading(false);
+    const getNewPhotos = () => {
+        setCurrentPhotos(getPhotos(images));
     };
 
-    const fetchMorePhotos = () => {
+    const getMorePhotos = () => {
         setLoading(true);
         const nextPage = page + 1;
-        const morePhotos = getPhotos(dummyData).map((props, index) => ({
-            ...props,
-            id: `${props.id}-${photos.length + index}`,
+        const morePhotos = getPhotos(images).map((photo, index) => ({
+            ...photo,
+            id: `${photo.id}-${currentPhotos.length + index}`,
         }));
-        setPhotos((prevPhotos) => [...prevPhotos, ...morePhotos]);
+        setCurrentPhotos((prevPhotos) => [...prevPhotos, ...morePhotos]);
         setPage(nextPage);
         setLoading(false);
     };
     useEffect(() => {
-        fetchNewPhotos();
+        getNewPhotos();
     }, []);
 
     return (
@@ -44,15 +46,15 @@ const HomePage = () => {
                     <Controls
                         grayscale={isGrayscale}
                         toggleGrayscale={() => setIsGrayscale(!isGrayscale)}
-                        fetchNewPhotos={fetchNewPhotos}
+                        getNewPhotos={getNewPhotos}
                     />
                 </Header>
-                <Gallery
-                    photos={photos}
-                    isLoading={false}
-                    isGrayscale={isGrayscale}
-                    fetchMorePhotos={fetchMorePhotos}
-                />
+                    <Gallery
+                        photos={currentPhotos}
+                        isLoading={loading}
+                        isGrayscale={isGrayscale}
+                        getMorePhotos={getMorePhotos}
+                    />
         </main>
     );
 };

@@ -1,4 +1,4 @@
-const dummyData = [
+const images = [
     {
         id: "1",
         author: "Paul Jarvis",
@@ -121,4 +121,4 @@ const dummyData = [
     }
 ];
 
-export default dummyData;
+export default images;

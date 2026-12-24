@@ -11,7 +11,7 @@ const Controls = (props) => {
             />
             <Button
                 title="Fetch New Photos"
-                onClick={props.fetchNewPhotos}
+                onClick={props.getNewPhotos}
             />
         </>
     );
