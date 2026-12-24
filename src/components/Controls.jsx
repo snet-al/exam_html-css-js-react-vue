@@ -3,7 +3,7 @@ import Button from "./ui/Button";
 
 const Controls = (props) => {
     return (
-        <header className="app-header">
+        <>
             <Toggle
                 title="Make photos grayscale"
                 checked={props.grayscale}
@@ -11,9 +11,9 @@ const Controls = (props) => {
             />
             <Button
                 title="Fetch New Photos"
-                onClick={props.fetchNewPhotos}
+                onClick={props.getNewPhotos}
             />
-        </header>
+        </>
     );
 };
 
